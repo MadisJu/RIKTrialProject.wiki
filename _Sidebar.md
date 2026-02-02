@@ -1,7 +1,8 @@
-## Navigation
+## Wiki
 
 * [Home](Home)
-* [Veebiserveri ülesehitus](Veebiserveri-ulesehitus)
-* [Domeeni kiht](Domeeni-kiht)
-* [Repository kiht](Repository-kiht)
-* [Teenusekiht](Teenusekiht)
+* [Ülevaade](Ülevaade)
+* [Veebiserveri ülesehitus](Veebiserver)
+* [Veebilehe ülesehitus](Veebileht)
+* [Jagatud mudelid](Jagatud mudelid)
+* [Automaat testid](Automaat testid)
