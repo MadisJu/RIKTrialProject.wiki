@@ -49,7 +49,7 @@ RIKTrialServer/
 │   └── Implementations/        # Teenuste äriloogika implementatsioonid
 │
 └── Transformers/               # DTO ja domeenimudelite mappingud (mapperid)
-
+```
 
 ---
 
