@@ -221,32 +221,12 @@ API järgib järmiseid põhimõtteid:
 
 Peamised endpointid:
 
-- **POST /api/events**  
-  Lisab uue ürituse süsteemi
-
-- **GET /api/events**  
-  Tagastab ürituste nimekirja (toetab lehekülgede kaupa pärimist ja kuupäevafiltreid)
-
-- **GET /api/events/{id}**  
-  Tagastab konkreetse ürituse detailvaate koos osalejatega
-
-- **PUT /api/events/{id}**  
-  Uuendab olemasoleva ürituse andmeid
-
-- **DELETE /api/events/{id}**  
-  Eemaldab ürituse süsteemist
-
----
-
-## Osalejate registreerimise API
-
-Osalejate sidumine üritustega toimub eraldi registreerimise endpointide kaudu.
-
-- **POST /api/events/{eventId}/register**  
-  Registreerib osaleja üritusele
-
-- **DELETE /api/events/{eventId}/participants/{participantId}**  
-  Eemaldab osaleja ürituselt
+- GET  `/api/events/events`                       – ürituste nimekiri (query: page, pageSize, startDate, endDate)
+- GET  `/api/events/event?id={guid}`              – ürituse detail
+- POST `/api/events/event`                        – ürituse lisamine
+- DELETE `/api/events/event?id={guid}`            – ürituse kustutamine
+- POST `/api/events/register?EventId={guid}&ParticipantId={guid}`    – registreeri osaleja
+- POST `/api/events/unregister?EventId={guid}&ParticipantId={guid}`  – eemalda osaleja
 
 ---
 
@@ -256,14 +236,12 @@ Osalejate API võimaldab isikute ja ettevõtete lisamist ning pärimist.
 
 Peamised endpointid:
 
-- **POST /api/participants**  
-  Lisab uue osaleja (isik või ettevõte)
-
-- **GET /api/participants**  
-  Tagastab osalejate nimekirja lehekülgede kaupa
-
-- **GET /api/participants/{id}**  
-  Tagastab konkreetse osaleja detailandmed
+- GET  `/api/participant/participant?userId={guid}`    – osaleja detail
+- POST `/api/participant/participant`                  – osaleja lisamine (Person/Company)
+- PUT  `/api/participant/participant?id={guid}`        – osaleja uuendamine
+- DELETE `/api/participant/participant?id={guid}`      – osaleja kustutamine
+- GET  `/api/participant/participants?eventId={guid}&page=&pageSize=` – ürituse osalejad (light DTO)
+- GET  `/api/participant/allparticipants?page=&pageSize=`            – kõik osalejad
 
 Osalejad on realiseeritud päriluse kaudu, mistõttu võib tagastatav DTO sisaldab erinevaid välju sõltuvalt tüübist.
 
@@ -273,17 +251,11 @@ Osalejad on realiseeritud päriluse kaudu, mistõttu võib tagastatav DTO sisald
 
 Maksemeetodite API võimaldab maksemeetodite haldust ja kasutamist osalejate registreerimisel.
 
-- **POST /api/paymentmethod**  
-  Lisab uue maksemeetodi
+- GET  `/api/paymentmethod/paymentmethods`         – aktiivsed maksemeetodid
+- GET  `/api/paymentmethod/allpaymentmethods`      – kõik maksemeetodid (sh Disabled)
+- POST `/api/paymentmethod/paymentmethod`          – maksemeetodi lisamine
+- PUT  `/api/paymentmethod/togglepaymentmethod?paymentId={int}` – aktiveeri/deaktiveeri (204/404)
 
-- **GET /api/paymentmethods**  
-  Tagastab kõik aktiivsed maksemeetodid
-
-- **GET /api/allpaymentmethods**  
-  Tagastab kõik meetodid (sh mitteaktiivsed)
-
-- **PUT /api/paymentmethod**  
-  Uuendab maksemeetodi aktiivsuse staatust
 
 Maksemeetodite mitteaktiivseks märkimine võimaldab süsteemis säilitada ajaloolisi andmeid ilma kustutamiseta.
 
