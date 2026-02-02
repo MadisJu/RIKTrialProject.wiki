@@ -1,134 +1,164 @@
 # Veebiserveri ülesehitus
 
-Veebiserver koosneb kihtidest milleks on
-* Repository kiht (Andme salvestusega seonduv tegevus)
-* Domeeni kiht (Andmemudelid / mudelite loogika)
-* Teenuste kiht (Andmete / äriloogika töötlemine)
-* Transformeri kiht (Andmete kaardistamine mudelitest mudelitele)
-* Kontrollerite kiht (Teenuste exposimine)
+Veebiserver koosneb kihtidest, milleks on:
 
-## Domeeni Kiht:
+* **Repository kiht** (andmete salvestusega seotud tegevus)  
+* **Domeeni kiht** (andmemudelid ja mudelite loogika)  
+* **Teenuste kiht** (andmete ja äriloogika töötlemine)  
+* **Transformeri kiht** (andmete kaardistamine mudelitest DTO-dele ja vastupidi)  
+* **Kontrollerite kiht** (teenuste eksponeerimine API kaudu)
+
+---
+
+## Domeeni kiht
 
 ### Üritus
 
 Üritus koosneb:
 
-* Nimest
-* Asukohast
-* Kuupäevast
-* Lisainfost
+* nimest  
+* asukohast  
+* kuupäevast  
+* lisainfost  
+
 <img width="349" height="305" alt="image" src="https://github.com/user-attachments/assets/28df7910-af06-4c1e-8400-5a70d9289318" />
 
-Ürituse äriloogikas on 2 tegevust:
-Osaleja lisamine üritusele
-Osaleja eemaldamine ürituselt
+Ürituse äriloogikas on kaks tegevust:
 
-Üritusel saab olla mitu osalejat, seega mitu-mitmele linkiv andmemudel andmebaasis.
+* osaleja lisamine üritusele  
+* osaleja eemaldamine ürituselt  
 
-***
-### Ürituseosaleja
+Üritusel saab olla mitu osalejat, seega on andmebaasis realiseeritud **mitu-mitmele** seos eraldi linkiva tabeli abil.
 
-Ürituseosaleja koosneb
-kompositsioonivõtmest Ürituse ID-st ja Osaleja ID-st.
-Kummagi kustmumisel kustub maintud mudelite vahel suhe.
+---
+
+### ÜrituseOsaleja
+
+ÜrituseOsaleja koosneb komposiitvõtmest:
+
+* Ürituse ID  
+* Osaleja ID  
+
+Kummagi mudeli kustutamisel kustub ka nendevaheline seos.
 
 <img width="367" height="221" alt="image" src="https://github.com/user-attachments/assets/ac4a56ec-58b2-4cda-9c99-ad6029264df2" />
 
+---
 
-***
 ### Osaleja
 
-Osaleja koosneb 
+Osaleja koosneb:
 
-* Maksemeetodist
+* maksemeetodist  
 
 <img width="295" height="203" alt="image" src="https://github.com/user-attachments/assets/38709eb8-07ef-41d0-bf7d-0bc72c2b2cc5" />
 
-Mille loogikas on arvutatav "Osalejate arv" mis arvutatakse olenevat osaleja tüübist.
-Isik on 1 Osaleja arv
-Ettevõte puhul sõltub "Osalejate arvu" lahtrist.
+Osaleja loogikas on arvutatav väli **„Osalejate arv“**, mis sõltub osaleja tüübist:
 
-Ning ta inheritib kaheks erinevaks mudeliks:
+* isik = alati 1 osaleja  
+* ettevõte = sõltub „Osalejate arvu“ lahtrist  
+
+Osaleja pärineb kahte erinevasse mudelisse:
+
+---
 
 ### Isik
 
-Isik, kes koosneb
+Isik koosneb:
 
-* Eesnimest
-* Perekonnanimest
-* Isikukoodist
-* Lisainfost (1500 tähemärki)
+* eesnimest  
+* perekonnanimest  
+* isikukoodist  
+* lisainfost (kuni 1500 tähemärki)
 
 <img width="296" height="234" alt="image" src="https://github.com/user-attachments/assets/cdec5048-aa12-4bed-b6f9-4e5300e6004c" />
 
-ja
+---
 
 ### Ettevõte
 
-Ettevõte, mis koosneb
+Ettevõte koosneb:
 
-* Nimest
-* Registrikoodist
-* Osalejate arvust
-* Lisainfost (5000 tähemärki)
+* nimest  
+* registrikoodist  
+* osalejate arvust  
+* lisainfost (kuni 5000 tähemärki)
 
 <img width="315" height="218" alt="image" src="https://github.com/user-attachments/assets/72ca0425-e460-4cbe-922d-5d3b06f3b443" />
 
-***
+---
 
 ### Maksemeetod
-Mis on
 
-* Meetod
-* MitteAktiivne
+Maksemeetod koosneb:
 
-Sellest tuleneb dünaamiline maksemeetodid mis on "kustutamisohutud", Kus mitteaktiivseid maksemeetodeid ei saa enam kasutada, kui just neid ei aktiveerita.
+* meetodist  
+* mitteaktiivsuse lipust  
 
-***
+See võimaldab dünaamilisi ja „kustutamisohutuid“ maksemeetodeid:  
+mitteaktiivseid maksemeetodeid ei saa enam kasutada, kui neid pole uuesti aktiveeritud.
+
+---
 
 ## Repository kiht
 
-Repository kihis on abstakteeritud kujul
+Repository kihis on abstrakteeritud kujul:
 
-Maksemeetotide repository kus on andmebaasi queried
-maksemeetodi lisamiseks
-maksemeetodi pärimiseks
-maksemeetodite pärimiseks (mitte aktiivsed välistatud)
-maksemeetodite pärimiseks (mitteaktiivsed kaasas)
-maksemeetodite uuendamiseks.
+### Maksemeetodite repository
 
-Ürituste repository kus on andmebaasi querid
-Ürituse lisamiseks
-Ürituste pärimiseks filtritega (lehtede, kuupäevade põhjal)
-Ürituse pärimiseks id järgi
-Ürituse eemaldamiseks
-Ürituse uuendamiseks
+Sisaldab andmebaasipäringuid:
 
-Osalejate repository kus on andmebaasi querid
-Osaleja lisamiseks
-Osaleja pärimiseks
-Osalejate pärimiseks filtritega (lehtede põhjal)
-Osalejate pärimiseks ürituse põhjal
+* maksemeetodi lisamiseks  
+* maksemeetodi pärimiseks  
+* maksemeetodite pärimiseks (mitteaktiivsed välistatud)  
+* maksemeetodite pärimiseks (mitteaktiivsed kaasas)  
+* maksemeetodite uuendamiseks  
 
+---
+
+### Ürituste repository
+
+Sisaldab päringuid:
+
+* ürituse lisamiseks  
+* ürituste pärimiseks filtritega (lehtede ja kuupäevade põhjal)  
+* ürituse pärimiseks ID järgi  
+* ürituse eemaldamiseks  
+* ürituse uuendamiseks  
+
+---
+
+### Osalejate repository
+
+Sisaldab päringuid:
+
+* osaleja lisamiseks  
+* osaleja pärimiseks  
+* osalejate pärimiseks filtritega (lehtede põhjal)  
+* osalejate pärimiseks ürituse põhjal  
+
+---
 
 ## Teenusekiht
 
 Teenusekiht koosneb abstrakteeritud kujul:
 
-Üritusteteenustes kus
-Ürituse Lisamine, Kustutamine, Pärimised.
-Osalejate registreerimine ja mahakandmine üritustelt.
+### Ürituse teenused
 
-Osalejateteenustes kus
-Osalejate lisamine, kustutamine
+* ürituse lisamine, kustutamine ja päringud  
+* osalejate registreerimine ja eemaldamine üritustelt  
 
-Makseteenustest.
+### Osalejate teenused
+
+* osalejate lisamine ja kustutamine  
+
+### Makseteenused
+
+* maksemeetodite haldus ja kasutamine  
+
+---
 
 ## Transformerikiht
 
-Sisaldab meetodeid tihedamini kasutatavatest mappingutest, et saaks taaskasutada. nt Osaleja -> OsalejaTulemus et tagastada veebilehele.
-
-
-
-
-
+Sisaldab meetodeid sagedasti kasutatavate mappingute jaoks, et neid oleks võimalik taaskasutada.  
+Näiteks: **Osaleja → OsalejaTulemusDTO**, et tagastada sobiv struktuur veebilehele.
