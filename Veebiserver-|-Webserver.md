@@ -6,7 +6,7 @@ Veebiserver koosneb kihtidest, milleks on:
 * **Domeeni kiht** (andmemudelid ja mudelite loogika)  
 * **Teenuste kiht** (andmete ja äriloogika töötlemine)  
 * **Transformeri kiht** (andmete kaardistamine mudelitest DTO-dele ja vastupidi)  
-* **Kontrollerite kiht** (teenuste eksponeerimine API kaudu)
+* **Kontrollerite kiht** (teenuste API)
 
 ---
 
