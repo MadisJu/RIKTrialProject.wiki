@@ -10,15 +10,22 @@ See tagab selge ja stabiilse ühisuse frontendi ja backendi vahel.
 
 ## Mudelite projekti struktuur
 
-- RIKTrialSharedModels/
-  - Domain/
-    - Creation/
-    - Updates/
-    - Filters/
-    - Returns/
-    - Types/ -Enumid
-    - Validation/ -Andmete Valideerimine (Isikukoodi valideerimine)
-  - Transformers/ -Mapperid
+Rakenduses kasutatakse eraldi jagatud projektina **RIKTrialSharedModels**, mis sisaldab kõiki DTO-sid, tüüpe ning valideerimisloogikat. Kõike mis võiks nii backendil kui ka frontendil vaja minna.  
+See projekt on kasutusel nii veebiserveris kui ka Blazor kasutajaliideses.
+
+```text
+RIKTrialSharedModels/
+│
+├── Domain/
+│   ├── Creation/               # Loomise DTO-d (uute objektide lisamiseks)
+│   ├── Updates/                # Uuendamise DTO-d (olemasolevate objektide muutmiseks)
+│   ├── Filters/                # Filtri DTO-d (päringute piiramiseks ja lehekülgedeks)
+│   ├── Returns/                # Vastuse DTO-d (andmete tagastamiseks kliendile)
+│   ├── Types/                  # Enumid ja jagatud tüübid
+│   └── Validation/             # Andmete valideerimine (nt isikukoodi kontroll)
+│
+└── Transformers/               # Mappingud DTO-de ja domeenimudelite vahel
+```
 
 
 ---
