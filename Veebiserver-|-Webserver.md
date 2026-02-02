@@ -162,3 +162,95 @@ Teenusekiht koosneb abstrakteeritud kujul:
 
 Sisaldab meetodeid sagedasti kasutatavate mappingute jaoks, et neid oleks võimalik taaskasutada.  
 Näiteks: **Osaleja → OsalejaTulemusDTO**, et tagastada sobiv struktuur veebilehele.
+
+## Kontrollerikiht
+
+API järgib järmiseid põhimõtteid:
+
+- Kontroller ei sisalda äriloogikat  
+- Kontroller kutsub teenusekihti  
+
+---
+
+## Ürituste API
+
+Ürituste API võimaldab ürituste loomist, pärimist, uuendamist ja kustutamist.
+
+Peamised endpointid:
+
+- **POST /api/events**  
+  Lisab uue ürituse süsteemi
+
+- **GET /api/events**  
+  Tagastab ürituste nimekirja (toetab lehekülgede kaupa pärimist ja kuupäevafiltreid)
+
+- **GET /api/events/{id}**  
+  Tagastab konkreetse ürituse detailvaate koos osalejatega
+
+- **PUT /api/events/{id}**  
+  Uuendab olemasoleva ürituse andmeid
+
+- **DELETE /api/events/{id}**  
+  Eemaldab ürituse süsteemist
+
+---
+
+## Osalejate registreerimise API
+
+Osalejate sidumine üritustega toimub eraldi registreerimise endpointide kaudu.
+
+- **POST /api/events/{eventId}/register**  
+  Registreerib osaleja üritusele
+
+- **DELETE /api/events/{eventId}/participants/{participantId}**  
+  Eemaldab osaleja ürituselt
+
+---
+
+## Osalejate API
+
+Osalejate API võimaldab isikute ja ettevõtete lisamist ning pärimist.
+
+Peamised endpointid:
+
+- **POST /api/participants**  
+  Lisab uue osaleja (isik või ettevõte)
+
+- **GET /api/participants**  
+  Tagastab osalejate nimekirja lehekülgede kaupa
+
+- **GET /api/participants/{id}**  
+  Tagastab konkreetse osaleja detailandmed
+
+Osalejad on realiseeritud päriluse kaudu, mistõttu võib tagastatav DTO sisaldab erinevaid välju sõltuvalt tüübist.
+
+---
+
+## Maksemeetodite API
+
+Maksemeetodite API võimaldab maksemeetodite haldust ja kasutamist osalejate registreerimisel.
+
+- **POST /api/paymentmethod**  
+  Lisab uue maksemeetodi
+
+- **GET /api/paymentmethods**  
+  Tagastab kõik aktiivsed maksemeetodid
+
+- **GET /api/allpaymentmethods**  
+  Tagastab kõik meetodid (sh mitteaktiivsed)
+
+- **PUT /api/paymentmethod**  
+  Uuendab maksemeetodi aktiivsuse staatust
+
+Maksemeetodite mitteaktiivseks märkimine võimaldab süsteemis säilitada ajaloolisi andmeid ilma kustutamiseta.
+
+---
+
+## DTO-de kasutamine API vastustes
+
+API ei tagasta otse domeenimudeleid, vaid kasutab DTO-sid et:
+
+- eraldada äriloogikat 
+- vältida liigsete väljade eksponeerimist  
+
+---
