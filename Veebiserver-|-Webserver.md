@@ -16,6 +16,41 @@ EF Core võimaldab:
 - automaatselt luua andmebaasi skeemi domeenimudelite põhjal  
 - hallata migratsioone ja skeemimuudatusi
 
+***
+
+## Projekti struktuur
+
+Projekt on jaotatud loogilisteks kaustadeks, et toetada kihilist arhitektuuri ning hoida vastutused selgelt eraldatuna.
+
+```text
+RIKTrialServer/
+│
+├── Program.cs                  # Rakenduse käivitamine ja teenuste registreerimine
+├── appsettings.json            # Konfiguratsioon (andmebaas, seaded)
+├── Dockerfile                  # Docker konteineri seadistus
+│
+├── Controllers/                # API kontrollerid (HTTP endpointid)
+│
+├── Domains/
+│   └── Models/                 # Domeenimudelid ja äriloogika
+│
+├── Infra/
+│   └── Persistence/            # EF Core andmebaasi konfiguratsioon ja DbContext
+│       └── Configs/            # Mudelite dünaamiline konfigureerimine (Fluent API)
+│
+├── Migrations/                 # EF Core poolt genereeritud migratsioonid
+│
+├── Repositories/
+│   ├── Interfaces/             # Repository kihi abstraktsioonid
+│   └── Implementations/        # Repository implementatsioonid
+│
+├── Services/
+│   ├── Interfaces/             # Teenusekihi abstraktsioonid
+│   └── Implementations/        # Teenuste äriloogika implementatsioonid
+│
+└── Transformers/               # DTO ja domeenimudelite mappingud (mapperid)
+
+
 ---
 
 ## Domeeni kiht
