@@ -5,6 +5,22 @@ Rakenduses on kasutusel eraldi **.NET Class Library** projekt, kuhu on koondatud
 Kuna nii veebiserver kui ka Blazor veebileht viitavad samale jagatud projektile, kasutatakse kogu rakenduses ühtseid andmeedastusmudeleid.  
 See tagab selge ja stabiilse ühisuse frontendi ja backendi vahel.
 
+
+***
+
+## Mudelite projekti struktuur
+
+- RIKTrialSharedModels/
+  - Domain/
+    - Creation/
+    - Updates/
+    - Filters/
+    - Returns/
+    - Types/ -Enumid
+    - Validation/ -Andmete Valideerimine (Isikukoodi valideerimine)
+  - Transformers/ -Mapperid
+
+
 ---
 
 ### DTO-de tüübid
