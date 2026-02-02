@@ -6,7 +6,9 @@ Projekt tuli üldiselt hästi välja, kuid tagantjärele vaadates oleksin saanud
 a) veebilehe kujundusse ja stiilidesse ning  
 b) põhjalikumasse dokumentatsiooni.
 
-Projekti kogu arenduse kestuseks kujunes ligikaudu 24–30 töötundi. Ajajaotus oli järgmine:
+Projekti kogu arenduse kestuseks kujunes ligikaudu 24-30 töötundi. 
+
+Ajajaotus:
 
 * andmebaasi reeglite ja mudelite loomine ~1 tund  
 * EF Core ülesseadmine ~2 tundi  
