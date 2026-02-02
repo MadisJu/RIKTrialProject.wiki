@@ -1,4 +1,4 @@
-#Projekti dokumentatsioon
+# Projekti dokumentatsioon
 
 Käesolev projekt on veebipõhine ürituste haldamise süsteem, mis võimaldab hallata üritusi, osalejaid ning nende registreerimist. Rakendus toetab nii eraisikuid kui ka ettevõtteid ning kasutab kihilist arhitektuuri vastavalt DDD põhimõtetele.
 
