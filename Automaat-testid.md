@@ -2,7 +2,7 @@
 
 ## Raamistik ja käivitamine
 - Raamistik: xUnit + Moq.
-- Käsud: `dotnet test RikTrialProject.slnx` või kataloogis `RikTrialServerTests` `dotnet test` / Testid jooksutavad `Full Start`.
+- Käsud: `dotnet test RikTrialProject.slnx` või kataloogis `RikTrialServerTests` `dotnet test` / Testid käivituvad automaatselt `Full Start` profiiliga.
 - Keskkond: ei kasuta andmebaasi; teenuse testides repositorid mokitud.
 
 ## Kaetus
