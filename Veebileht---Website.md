@@ -9,17 +9,23 @@ Blazor frontend suhtleb veebiserveriga läbi REST API ning kasutab samu DTO mude
 
 ## Veebiprojekti struktuur
 
-- RIKTrialWebInterface/
-  - Program.cs
-  - Components/
-    - Layout/ -Paigutused
-    - Pages/ -Leheküljed
-    - Comps/ -Taaskasutatavad komponendid
-  - Services/ -Teenused
-  - wwwroot/
-    - images/
-  - Properties/
-
+```text
+RIKTrialWebInterface/
+│
+├── Program.cs                  # Rakenduse käivitamine ja teenuste seadistamine
+│
+├── Components/
+│   ├── Layout/                 # Üldised paigutused (nt navigeerimisriba, põhivaade)
+│   ├── Pages/                  # Rakenduse leheküljed (route'idega seotud vaated)
+│   └── Comps/                  # Taaskasutatavad UI komponendid
+│
+├── Services/                   # API teenused backendiga suhtlemiseks
+│
+├── wwwroot/                    # Staatilised failid
+│   └── images/                 # Kasutajaliidese pildid ja ikoonid
+│
+└── Properties/                 # Projekti seadistused ja launch konfiguratsioonid
+```
 
 
 ---
