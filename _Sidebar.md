@@ -6,3 +6,4 @@
 * [Veebilehe ülesehitus](Veebileht)
 * [Jagatud mudelid](Jagatud-mudelid)
 * [Automaat testid](Automaat-testid)
+* [Kokkuvõte](Kokkuvõte)
