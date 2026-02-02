@@ -4,5 +4,5 @@
 * [Ülevaade](Ülevaade)
 * [Veebiserveri ülesehitus](Veebiserver)
 * [Veebilehe ülesehitus](Veebileht)
-* [Jagatud mudelid](Jagatud mudelid)
-* [Automaat testid](Automaat testid)
+* [Jagatud mudelid](Jagatud-mudelid)
+* [Automaat testid](Automaat-testid)
