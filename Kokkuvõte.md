@@ -8,8 +8,8 @@ b) põhjalikumasse dokumentatsiooni.
 
 Projekti kogu arenduse kestuseks kujunes ligikaudu 24–30 töötundi. Ajajaotus oli järgmine:
 
-* andmebaasi reeglite ja mudelite loomine – ~1 tund  
-* EF Core ülesseadmine – ~2 tundi  
-* kogu backend-projekti arendus – ~10 tundi  
-* testide loomine – ~3 tundi  
-* veebirakenduse arendus – ~12 tundi  
+* andmebaasi reeglite ja mudelite loomine ~1 tund  
+* EF Core ülesseadmine ~2 tundi  
+* kogu backend-projekti arendu ~10 tundi  
+* testide loomine ~3 tundi  
+* veebirakenduse arendus ~12 tundi  
