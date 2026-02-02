@@ -8,6 +8,14 @@ Veebiserver koosneb kihtidest, milleks on:
 * **Transformeri kiht** (andmete kaardistamine mudelitest DTO-dele ja vastupidi)  
 * **Kontrollerite kiht** (teenuste API)
 
+Veebiserver kasutab andmete salvestamiseks **SQLite** andmebaasi.  
+Andmebaasi struktuuri ning päringute genereerimiseks kasutatakse **.NET Entity Framework Core** raamistikku.
+
+EF Core võimaldab:
+
+- automaatselt luua andmebaasi skeemi domeenimudelite põhjal  
+- hallata migratsioone ja skeemimuudatusi
+
 ---
 
 ## Domeeni kiht
@@ -246,11 +254,4 @@ Maksemeetodite mitteaktiivseks märkimine võimaldab süsteemis säilitada ajalo
 
 ---
 
-## DTO-de kasutamine API vastustes
 
-API ei tagasta otse domeenimudeleid, vaid kasutab DTO-sid et:
-
-- eraldada äriloogikat 
-- vältida liigsete väljade eksponeerimist  
-
----
